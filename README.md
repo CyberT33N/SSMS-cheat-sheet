@@ -1,6 +1,95 @@
 # SSMS-cheat-sheet
 
 
+# Databases
+
+## Tables
+
+### Edit Values
+
+In **SQL Server Management Studio (SSMS)** hast du **beide Möglichkeiten** – grafisch **oder** per SQL-Query. Welche besser ist, hängt vom Kontext ab.
+
+## 🖱️ 1. Über die grafische Oberfläche (einfach, aber eingeschränkt)
+
+Ja, du kannst Werte direkt bearbeiten:
+
+1. Rechtsklick auf deine Tabelle
+2. **"Edit Top 200 Rows"** auswählen
+3. Die Tabelle erscheint wie ein Grid (ähnlich Excel)
+4. Den gewünschten Wert einfach in der Zelle ändern
+5. Beim Verlassen der Zeile wird die Änderung automatisch gespeichert
+
+👉 **Einschränkungen:**
+
+* Nur die ersten 200 Zeilen (standardmäßig)
+* Kein präzises Filtern ohne Anpassung
+* Bei großen Tabellen unpraktisch
+
+---
+
+## 💻 2. Über SQL-Query (empfohlen & flexibel)
+
+Das ist die **saubere und kontrollierte Methode**:
+
+```sql
+UPDATE deine_tabelle
+SET deine_spalte = 'neuer_wert'
+WHERE deine_id = 123;
+```
+
+👉 Beispiel:
+
+```sql
+UPDATE Kunden
+SET Stadt = 'Berlin'
+WHERE KundenID = 5;
+```
+
+---
+
+## ⚠️ Wichtig (sehr wichtig!)
+
+* **Immer WHERE verwenden!**
+  → Sonst änderst du **alle Zeilen**
+* Vorher prüfen:
+
+```sql
+SELECT * FROM deine_tabelle WHERE deine_id = 123;
+```
+
+---
+
+## 🧠 Wann was nutzen?
+
+* **GUI (Edit Rows)** → schnell mal einen einzelnen Wert ändern
+* **SQL UPDATE** → gezielt, reproduzierbar, sicher (vor allem in echten Projekten)
+
+---
+
+## 💡 Bonus: Mehr als 200 Rows anzeigen
+
+Falls du mehr sehen willst:
+
+1. Rechtsklick auf Tabelle
+2. "Edit Top 200 Rows"
+3. Oben im SQL-Editor kannst du die Query anpassen (z. B. `TOP 1000` entfernen oder ändern)
+
+
+
+
+---
+
+
+
+
+
+
+
+
+
+
+
+
 
 # Query
 
